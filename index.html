@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crea & Cocina | Laminadora EVOlution</title>
+  <meta
+    name="description"
+    content="Landing inspirada en el diseño de Figma para la laminadora de masas eléctrica EVOlution de Crea & Cocina."
+  >
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237ac9b7'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='34' fill='white'%3Ec%3C/text%3E%3C/svg%3E"
+  >
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: "Nunito Sans", sans-serif;
+      background: #f5fffc;
+      color: #262b29;
+    }
+
+    .section-shell {
+      width: min(1816px, calc(100vw - 3rem));
+      margin-inline: auto;
+    }
+
+    .section-shell-wide {
+      width: min(1920px, 100%);
+      margin-inline: auto;
+    }
+
+    .brand-wordmark {
+      letter-spacing: -0.04em;
+    }
+
+    .section-fade {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-fade::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(154, 234, 223, 0.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(248, 181, 188, 0.06), transparent 22%);
+      pointer-events: none;
+    }
+
+    .evo-outline {
+      -webkit-text-stroke: 10px rgba(255, 190, 217, 0.92);
+      color: rgba(255, 190, 217, 0.12);
+      text-shadow: 0 0 40px rgba(255, 190, 217, 0.25);
+    }
+
+    .comparison-table td,
+    .comparison-table th {
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .comparison-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      overscroll-behavior-x: contain;
+    }
+
+    nav a[href="#producto"],
+    nav a[href="#segmentos"],
+    #mobile-menu a[href="#producto"],
+    #mobile-menu a[href="#segmentos"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    nav a[href="#producto"]::after,
+    nav a[href="#segmentos"]::after,
+    #mobile-menu a[href="#producto"]::after,
+    #mobile-menu a[href="#segmentos"]::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      flex: none;
+      background: center / contain no-repeat url("./recursos/icono-chevron.svg");
+    }
+
+    .newsletter-signup span {
+      display: none;
+    }
+
+    .newsletter-signup::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      flex: none;
+      background: center / contain no-repeat url("./recursos/icono-flecha-newsletter.svg");
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+  </style>
+</head>
+<body class="bg-brandMintPale text-brandDark antialiased">
+  <div class="section-shell-wide overflow-hidden bg-brandMint text-white">
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 px-6 py-2 text-center text-sm font-extrabold tracking-[0.08em] sm:gap-x-20 sm:px-10 sm:py-3 sm:text-xl">
+      <span>Recibe un 10% de descuento en tu primera compra</span>
+      <span>Recibe un 10% de descuento en tu primera compra</span>
+      <span>Recibe un 10% de descuento en tu primera compra</span>
+    </div>
+  </div>
+
+  <header class="relative z-40 border-b border-black/5 bg-brandMintPale">
+    <div class="section-shell flex items-center justify-between gap-4 py-4 sm:gap-6 sm:py-8">
+      <a href="#inicio" class="shrink-0">
+        <img src="./recursos/logo-header.svg" alt="Crea & Cocina" class="h-8 w-auto sm:h-12 lg:h-[3.15rem]">
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded-full border border-brandDark/20 p-3 text-brandDark lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+        </svg>
+      </button>
+
+      <nav id="menu" class="hidden items-center gap-8 text-xl font-semibold lg:flex">
+        <a href="#producto" class="transition hover:text-brandMint">Maquinaria eléctrica</a>
+        <a href="#segmentos" class="transition hover:text-brandMint">Productos</a>
+        <a href="#comparativa" class="transition hover:text-brandMint">Sobre nosotros</a>
+        <a href="#contacto" class="transition hover:text-brandMint">Contacto</a>
+        <a
+          href="#contacto"
+          class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-brandPink text-brandDark transition hover:scale-105"
+          aria-label="Ir al formulario"
+        >
+          <img src="./recursos/icono-carrito.svg" alt="" class="h-7 w-7" aria-hidden="true">
+        </a>
+        <div class="hidden items-center gap-4 lg:flex">
+          <a href="#" aria-label="WhatsApp" class="transition hover:scale-110">
+            <img src="./recursos/icono-header-whatsapp.svg" alt="" class="h-7 w-7" aria-hidden="true">
+          </a>
+          <a href="#" aria-label="Instagram" class="transition hover:scale-110">
+            <img src="./recursos/icono-header-instagram.svg" alt="" class="h-7 w-7" aria-hidden="true">
+          </a>
+          <a href="#" aria-label="Facebook" class="transition hover:scale-110">
+            <img src="./recursos/icono-header-facebook.svg" alt="" class="h-7 w-7" aria-hidden="true">
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-brandDark/10 bg-brandMintPale lg:hidden">
+      <div class="section-shell flex flex-col gap-5 py-6 text-lg font-semibold">
+        <a href="#producto" class="transition hover:text-brandMint">Maquinaria eléctrica</a>
+        <a href="#segmentos" class="transition hover:text-brandMint">Productos</a>
+        <a href="#comparativa" class="transition hover:text-brandMint">Sobre nosotros</a>
+        <a href="#contacto" class="transition hover:text-brandMint">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="section-shell-wide section-fade overflow-hidden bg-brandMintSoft">
+      <div class="grid lg:min-h-[916px] lg:grid-cols-[0.98fr_1.02fr]">
+        <div class="flex items-center px-4 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16 xl:px-16 2xl:px-20">
+          <div class="w-full max-w-[760px]">
+            <h1 class="font-display text-[2.8rem] font-medium leading-[0.92] text-brandDark sm:text-6xl lg:text-[4.7rem]">
+              Laminadora de Masas
+              <br>
+              Eléctrica Evolution
+            </h1>
+            <p class="mt-6 text-xl font-extrabold leading-tight text-brandDark sm:mt-7 sm:text-2xl">
+              La forma más rápida de tener la EVOlution en tu cocina
+            </p>
+            <p class="mt-4 max-w-[760px] text-base font-semibold leading-[1.1] text-brandDark/90 sm:mt-5 sm:text-lg">
+              Adquiere tu Laminadora EVOlution profesional con precio de lanzamiento y comienza a transformar tus
+              procesos desde el primer día, sin costos ocultos, con potencia individual, precisión y diseño en tus manos.
+            </p>
+            <p class="mt-7 text-[2.15rem] font-bold text-brandDark sm:text-[3.35rem]">$ 875.00 USD</p>
+
+            <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center rounded-full bg-brandDark px-8 py-4 text-xl font-extrabold text-white transition hover:-translate-y-0.5"
+              >
+                Comprar ahora
+              </a>
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center rounded-full border border-brandDark/45 px-8 py-4 text-xl font-extrabold text-brandDark transition hover:border-brandDark"
+              >
+                Habla con un asesor
+              </a>
+            </div>
+
+            <div class="mt-12 sm:mt-16">
+              <p class="text-[1.45rem] font-semibold text-black sm:text-2xl">Colores disponibles</p>
+              <div class="mt-5 grid grid-cols-3 gap-3 sm:mt-6 sm:gap-5">
+                <article class="max-w-none">
+                  <img src="./informacion/imp-rosado.png" alt="Laminadora color rosada" class="w-full rounded-3xl shadow-soft">
+                  <p class="mt-3 text-lg font-semibold text-brandDark sm:mt-4 sm:text-2xl">Rosada</p>
+                </article>
+                <article class="max-w-none">
+                  <img src="./informacion/imp-verde.png" alt="Laminadora color verde" class="w-full rounded-3xl shadow-soft">
+                  <p class="mt-3 text-lg font-semibold text-brandDark sm:mt-4 sm:text-2xl">Verde</p>
+                </article>
+                <article class="max-w-none">
+                  <img src="./informacion/imp-gris.png" alt="Laminadora color gris" class="w-full rounded-3xl shadow-soft">
+                  <p class="mt-3 text-lg font-semibold text-brandDark sm:mt-4 sm:text-2xl">Gris</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden">
+          <img
+            src="./recursos/hero-laminadora-principal.png"
+            alt="Laminadora EVOlution"
+            class="block h-full w-full object-cover object-center"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="producto" class="section-shell-wide bg-brandDark py-20 text-white lg:py-28">
+      <div class="section-shell">
+        <div class="mx-auto max-w-[1160px] text-center">
+          <h2 class="font-display text-[2.35rem] font-medium leading-tight sm:text-5xl lg:text-[3.125rem]">
+            Características de la
+            <br>
+            Laminadora EVOlution de Masas Eléctrica
+          </h2>
+          <p class="mx-auto mt-5 max-w-[1280px] text-base font-semibold leading-snug text-white/90 sm:mt-6 sm:text-lg">
+            Nuestra Laminadora de Masa Eléctrica EVOlution está equipada con un motor de 1/3 HP, rodillos ajustables
+            de alta precisión entre 7 mm y 0.1 mm y materiales antiadherentes que garantizan un estirado uniforme.
+            Diseñada para jornadas de más de 8 horas continuas, su estructura compacta de 12 kg y conexión eléctrica
+            de 110 V la hacen ideal para procesos exigentes de repostería y panadería.
+          </p>
+        </div>
+
+        <div class="relative mt-14 grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr]">
+          <div class="relative isolate flex min-h-[430px] items-center justify-center overflow-hidden">
+            <span
+              class="evo-outline absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 select-none font-body text-[11rem] font-extrabold leading-none tracking-[0.08em] lg:block"
+            >
+              EVO
+            </span>
+            <img
+              src="./recursos/detalle-laminadora-frontal.png"
+              alt="Detalle frontal de la laminadora"
+              class="relative z-10 mx-auto max-h-[360px] object-contain drop-shadow-[0_18px_35px_rgba(255,255,255,0.07)]"
+            >
+          </div>
+
+          <div class="space-y-7">
+            <article class="grid gap-5 rounded-[1.6rem] border border-white/10 bg-white/[0.02] p-5 sm:grid-cols-[1fr_110px]">
+              <div>
+                <h3 class="text-2xl font-semibold text-brandAqua">Versatilidad</h3>
+                <p class="mt-2 text-base font-semibold leading-snug text-white/90">
+                  Nuestra Laminadora EVOlution funciona perfecto con masas dulces y saladas: pasta artesanal, fondant,
+                  mazapán, hojaldre, semihojaldre, masa de galletas, masa filo, empanadas, hojuelas y tequeños.
+                </p>
+              </div>
+              <img src="./informacion/referencia-color-verde.png" alt="Versión verde de la máquina" class="h-24 w-full rounded-2xl object-cover">
+            </article>
+            <article class="grid gap-5 rounded-[1.6rem] border border-white/10 bg-white/[0.02] p-5 sm:grid-cols-[1fr_110px]">
+              <div>
+                <h3 class="text-2xl font-semibold text-brandAqua">Eficiencia</h3>
+                <p class="mt-2 text-base font-semibold leading-snug text-white/90">
+                  Podrás tener mayor producción en menor tiempo, más rentabilidad en tus productos y mucho menos desgaste físico.
+                </p>
+              </div>
+              <img src="./informacion/referencia-color-gris.png" alt="Versión gris de la máquina" class="h-24 w-full rounded-2xl object-cover">
+            </article>
+            <article class="grid gap-5 rounded-[1.6rem] border border-white/10 bg-white/[0.02] p-5 sm:grid-cols-[1fr_110px]">
+              <div>
+                <h3 class="text-2xl font-semibold text-brandAqua">Resultados perfectos</h3>
+                <p class="mt-2 text-base font-semibold leading-snug text-white/90">
+                  Lámina como un experto y consigue acabados profesionales y uniformes en todo tipo de masas.
+                </p>
+              </div>
+              <img src="./informacion/referencia-color-rosada.png" alt="Versión rosada de la máquina" class="h-24 w-full rounded-2xl object-cover">
+            </article>
+          </div>
+        </div>
+
+        <div class="mt-16 grid items-center gap-12 lg:grid-cols-[0.86fr_1.14fr]">
+          <div>
+            <h3 class="max-w-[520px] font-display text-4xl font-medium leading-[0.95] text-white sm:text-[3.125rem]">
+              La forma más rápida de tener la EVOlution en tu cocina
+            </h3>
+            <p class="mt-6 max-w-[480px] text-lg font-semibold leading-snug text-white/90">
+              Reserva tu Laminadora EVOlution hoy y paga el resto en los siguientes días. Más producción, menos esfuerzo
+              y resultados perfectos desde el inicio.
+            </p>
+            <a
+              href="#contacto"
+              class="mt-8 inline-flex items-center justify-center rounded-full bg-brandAqua px-8 py-4 text-xl font-extrabold text-brandDark transition hover:-translate-y-0.5"
+            >
+              Quiero reservar ahora
+            </a>
+          </div>
+
+          <div>
+            <img src="./recursos/bloque-maquinas-cta.png" alt="Versiones disponibles de la laminadora EVOlution" class="w-full object-contain">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell-wide bg-brandMintPale py-20 text-brandDark lg:py-28">
+      <div class="section-shell">
+        <div class="mx-auto max-w-[1380px] text-center">
+          <h2 class="font-display text-[2.35rem] font-medium sm:text-5xl lg:text-[3.125rem]">
+            Dile hola a nuestra Laminadora EVOlution
+          </h2>
+          <p class="mx-auto mt-6 max-w-[1380px] text-base font-semibold leading-snug text-brandDark/90 sm:text-[1.125rem]">
+            Diseñada para estirar masas con precisión y uniformidad, permite trabajar grosores desde 7 mm hasta 0.1 mm,
+            ideal para repostería, panadería y cocina salada.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          <article>
+            <img src="./recursos/beneficio-chef-postres.png" alt="Chef decorando postres" class="h-72 w-full rounded-[1.7rem] object-cover lg:h-[500px]">
+            <p class="mt-7 text-lg font-semibold leading-[1.15] text-brandDark sm:text-[1.18rem] lg:text-[1.25rem]">
+              Reduce el esfuerzo manual en un 80%, cuidando tu salud al disminuir la tensión en muñecas y brazos.
+            </p>
+          </article>
+          <article>
+            <img src="./recursos/beneficio-panaderia-artesanal.png" alt="Panadería artesanal" class="h-72 w-full rounded-[1.7rem] object-cover lg:h-[500px]">
+            <p class="mt-7 text-lg font-semibold leading-[1.15] text-brandDark sm:text-[1.18rem] lg:text-[1.25rem]">
+              Aumenta tu productividad hasta 16 metros de masa por minuto, optimizando tiempos en jornadas largas.
+            </p>
+          </article>
+          <article>
+            <img src="./recursos/beneficio-vitrina-panaderia.png" alt="Vitrina de panadería" class="h-72 w-full rounded-[1.7rem] object-cover lg:h-[500px]">
+            <p class="mt-7 text-lg font-semibold leading-[1.15] text-brandDark sm:text-[1.18rem] lg:text-[1.25rem]">
+              Versatilidad total, perfecta para masas dulces y saladas: hojaldre, fondant, galletas, pasta fresca y más.
+            </p>
+          </article>
+          <article>
+            <img src="./recursos/beneficio-pastelera-torta.png" alt="Pastelera decorando una torta" class="h-72 w-full rounded-[1.7rem] object-cover lg:h-[500px]">
+            <p class="mt-7 text-lg font-semibold leading-[1.15] text-brandDark sm:text-[1.18rem] lg:text-[1.25rem]">
+              Diseñada para alto rendimiento, con motor de 1/3 HP y autonomía de más de 8 horas continuas.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-12 text-center">
+          <a
+            href="#contacto"
+            class="inline-flex items-center justify-center rounded-full bg-brandAqua px-10 py-4 text-xl font-extrabold text-brandDark transition hover:-translate-y-0.5"
+          >
+            Quiero reservar ahora
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="segmentos" class="section-shell-wide bg-brandMintPale py-20 lg:py-24">
+      <div class="section-shell">
+        <h2 class="font-display text-[2.35rem] font-medium text-brandDark sm:text-5xl lg:text-[3.125rem]">
+          Soluciones profesionales para cada nivel de producción
+        </h2>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+          <article class="overflow-hidden rounded-[2rem] bg-brandPink">
+            <img src="./recursos/segmento-cocinas-industriales.png" alt="Cocinas industriales" class="h-[220px] w-full object-cover sm:h-[310px]">
+            <div class="p-8">
+              <h3 class="font-display text-[2rem] font-medium sm:text-[2.125rem]">Cocinas industriales</h3>
+              <p class="mt-4 text-base font-semibold leading-snug sm:text-lg">
+                Crea y Cocina es ideal para cocinas industriales porque proporciona equipamiento confiable, duradero y
+                pensado para entornos de alto rendimiento, facilitando procesos a gran escala con seguridad, eficiencia y
+                resultados consistentes.
+              </p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-[2rem] bg-brandLemon">
+            <img src="./recursos/segmento-panaderias.png" alt="Panaderías artesanales" class="h-[220px] w-full object-cover sm:h-[310px]">
+            <div class="p-8">
+              <h3 class="font-display text-[2rem] font-medium sm:text-[2.125rem]">Panaderías artesanales</h3>
+              <p class="mt-4 text-base font-semibold leading-snug sm:text-lg">
+                Para las panaderías artesanales, Crea y Cocina brinda productos funcionales y resistentes que acompañan
+                procesos diarios de alta demanda, ayudando a mantener consistencia en cada preparación y elevando la calidad
+                final sin perder la esencia artesanal.
+              </p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-[2rem] bg-brandLime">
+            <img src="./recursos/segmento-pastelerias.png" alt="Pastelerías profesionales" class="h-[220px] w-full object-cover sm:h-[310px]">
+            <div class="p-8">
+              <h3 class="font-display text-[2rem] font-medium sm:text-[2.125rem]">Pastelerías profesionales</h3>
+              <p class="mt-4 text-base font-semibold leading-snug sm:text-lg">
+                Las pastelerías profesionales encuentran en Crea y Cocina un aliado estratégico que entiende los estándares
+                del sector, ofreciendo utensilios y soluciones que garantizan precisión, acabados impecables y eficiencia
+                operativa en cada etapa de producción.
+              </p>
+            </div>
+          </article>
+
+          <article class="overflow-hidden rounded-[2rem] bg-brandPeach">
+            <img src="./recursos/segmento-emprendedores.png" alt="Emprendedores de repostería" class="h-[220px] w-full object-cover sm:h-[310px]">
+            <div class="p-8">
+              <h3 class="font-display text-[2rem] font-medium sm:text-[2.125rem]">Emprendedores de repostería</h3>
+              <p class="mt-4 text-base font-semibold leading-snug sm:text-lg">
+                Crea y Cocina es la mejor opción para emprendedores de repostería porque ofrece herramientas y soluciones
+                que combinan calidad, practicidad y creatividad, permitiéndoles optimizar su producción, mejorar la
+                presentación de sus productos y fortalecer su marca sin necesidad de grandes inversiones.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell-wide bg-brandMintPale pt-0 pb-10 lg:pb-14">
+      <div class="section-shell-wide bg-brandTan">
+        <div class="grid items-center gap-8 py-0 lg:grid-cols-[620px_minmax(0,1fr)] lg:gap-10 lg:py-0">
+          <div class="relative self-start justify-self-start">
+            <img src="./informacion/referencia-ilustracion-proceso.png" alt="Ilustración del proceso de asesoría" class="block w-full max-w-[620px] object-contain">
+          </div>
+
+          <div class="px-6 py-10 text-white sm:px-8 lg:py-20 lg:pl-6 lg:pr-10 xl:pr-[calc((100vw-1816px)/2+2.5rem)]">
+            <h2 class="max-w-[760px] font-display text-[2.35rem] font-medium leading-tight sm:text-5xl lg:text-[3.125rem]">
+              Así funciona nuestro proceso de asesoría y compra consultiva
+            </h2>
+
+            <div class="mt-10 space-y-8">
+              <article class="grid gap-5 sm:grid-cols-[62px_1fr] sm:items-start">
+                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-brandAqua text-3xl font-extrabold text-black">1</div>
+                <p class="text-base font-semibold leading-tight sm:text-[1.125rem]">
+                  Diagnóstico de necesidades: analizamos tu tipo de negocio, volumen de producción y objetivos para recomendar
+                  el equipo adecuado.
+                </p>
+              </article>
+              <article class="grid gap-5 sm:grid-cols-[62px_1fr] sm:items-start">
+                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-brandAqua text-3xl font-extrabold text-black">2</div>
+                <p class="text-base font-semibold leading-tight sm:text-[1.125rem]">
+                  Asesoría técnica personalizada: te presentamos opciones, capacidades técnicas, requerimientos eléctricos y retorno estimado según tu operación.
+                </p>
+              </article>
+              <article class="grid gap-5 sm:grid-cols-[62px_1fr] sm:items-start">
+                <div class="flex h-16 w-16 items-center justify-center rounded-full bg-brandAqua text-3xl font-extrabold text-black">3</div>
+                <p class="text-base font-semibold leading-tight sm:text-[1.125rem]">
+                  Cierre y acompañamiento postventa: gestionamos la compra, coordinamos entrega e instalación y brindamos soporte técnico.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-shell py-20 text-center lg:py-24">
+        <h2 class="font-display text-4xl font-medium text-brandDark sm:text-5xl lg:text-[3.125rem]">Nuestros clientes</h2>
+        <div class="mt-12 grid grid-cols-2 gap-8 text-brandMint md:grid-cols-3 lg:grid-cols-5">
+          <div class="brand-wordmark font-display text-5xl font-medium">crea &amp; cocina</div>
+          <div class="brand-wordmark font-display text-5xl font-medium">crea &amp; cocina</div>
+          <div class="brand-wordmark font-display text-5xl font-medium">crea &amp; cocina</div>
+          <div class="brand-wordmark font-display text-5xl font-medium">crea &amp; cocina</div>
+          <div class="brand-wordmark font-display text-5xl font-medium">crea &amp; cocina</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell-wide bg-brandDark py-16 lg:py-24">
+      <div class="section-shell">
+        <h2 class="text-center font-display text-[2.35rem] font-medium text-white sm:text-5xl lg:text-[3.125rem]">
+          Lo que dicen nuestros clientes
+        </h2>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <article class="relative overflow-hidden rounded-[1.7rem]">
+            <img src="./recursos/testimonio-cliente-torta.png" alt="Cliente mostrando una torta decorada" class="h-[420px] w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-7 left-7">
+              <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brandPink text-white">
+                <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="m8 6 10 6-10 6V6Z"></path></svg>
+              </div>
+              <p class="text-sm font-bold text-white">Nombre apellido</p>
+              <p class="text-xs font-normal text-white/90">Cargo/empresa</p>
+            </div>
+          </article>
+          <article class="relative overflow-hidden rounded-[1.7rem]">
+            <img src="./recursos/testimonio-cliente-torta.png" alt="Cliente mostrando una torta decorada" class="h-[420px] w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-7 left-7">
+              <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brandPink text-white">
+                <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="m8 6 10 6-10 6V6Z"></path></svg>
+              </div>
+              <p class="text-sm font-bold text-white">Nombre apellido</p>
+              <p class="text-xs font-normal text-white/90">Cargo/empresa</p>
+            </div>
+          </article>
+          <article class="relative overflow-hidden rounded-[1.7rem]">
+            <img src="./recursos/testimonio-cliente-torta.png" alt="Cliente mostrando una torta decorada" class="h-[420px] w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <div class="absolute bottom-7 left-7">
+              <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brandPink text-white">
+                <svg class="ml-1 h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="m8 6 10 6-10 6V6Z"></path></svg>
+              </div>
+              <p class="text-sm font-bold text-white">Nombre apellido</p>
+              <p class="text-xs font-normal text-white/90">Cargo/empresa</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="comparativa" class="section-shell-wide bg-brandMintPale py-20 lg:py-24">
+      <div class="section-shell">
+        <h2 class="text-center font-display text-[2.35rem] font-medium text-brandDark sm:text-5xl lg:text-[3.125rem]">
+          La diferencia está en el rendimiento
+        </h2>
+
+        <div class="comparison-scroll mt-14 rounded-[2rem]">
+          <div class="grid lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+            <div class="bg-[#d7f2ec] px-7 py-8 lg:px-9">
+              <h3 class="text-2xl font-bold text-brandDark">Características</h3>
+            </div>
+            <div class="relative bg-brandMint px-7 py-8 lg:px-9">
+              <div class="absolute inset-x-0 -top-4 mx-auto h-4 w-[82%] rounded-t-[1.4rem] bg-brandMint"></div>
+              <div class="brand-wordmark font-display text-5xl font-medium text-white lg:text-6xl">crea &amp; cocina</div>
+            </div>
+            <div class="bg-[#d7f2ec] px-7 py-8 lg:px-9">
+              <h3 class="text-2xl font-bold text-brandDark">Otras Máquinas del Mercado</h3>
+            </div>
+          </div>
+
+          <table class="comparison-table min-w-[940px] w-full table-fixed overflow-hidden text-left">
+            <tbody class="align-top text-lg font-semibold leading-snug text-brandDark">
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Especialización en repostería y panadería</th>
+                <td class="bg-brandMint px-7 py-7">Equipos diseñados específicamente para procesos de repostería y panadería artesanal e industrial.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Muchos equipos son genéricos y no están optimizados para necesidades específicas del sector.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Durabilidad y resistencia</th>
+                <td class="bg-brandMint px-7 py-7">Materiales de alta calidad pensados para uso continuo y alto volumen de producción.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Algunos equipos priorizan precio sobre resistencia, reduciendo su vida útil.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Precisión en resultados</th>
+                <td class="bg-brandMint px-7 py-7">Tecnología y diseño que garantizan consistencia en mezclas, amasados y horneados.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Resultados variables dependiendo del uso y desgaste del equipo.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Eficiencia operativa</th>
+                <td class="bg-brandMint px-7 py-7">Equipos que reducen tiempos de producción y optimizan recursos.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Procesos más lentos o menos eficientes en consumo energético.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Relación calidad-precio</th>
+                <td class="bg-brandMint px-7 py-7">Balance entre rendimiento profesional y accesibilidad para distintos niveles de negocio.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Equipos muy económicos con bajo rendimiento o muy costosos sin valor diferencial claro.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Versatilidad de uso</th>
+                <td class="bg-brandMint px-7 py-7">Soluciones adaptables a emprendedores, pastelerías y cocinas industriales.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">Equipos limitados a un solo tipo de operación.</td>
+              </tr>
+              <tr class="grid grid-cols-[270px_335px_335px] lg:grid-cols-[1.02fr_1.08fr_1.02fr]">
+                <th class="bg-[#d7f2ec] px-7 py-7 text-[1.125rem] font-extrabold leading-[1.12]">Enfoque en crecimiento del negocio</th>
+                <td class="bg-brandMint px-7 py-7">Pensados para escalar producción sin perder calidad.</td>
+                <td class="bg-[#d7f2ec] px-7 py-7">No siempre permiten expansión eficiente del negocio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell-wide bg-brandMintPale py-20 lg:py-24">
+      <div class="section-shell max-w-[1388px]">
+        <h2 class="font-display text-[2.35rem] font-medium text-brandDark sm:text-5xl lg:text-[3.125rem]">FAQs</h2>
+
+        <div class="mt-12 divide-y divide-brandDark/35 border-y border-brandDark/35">
+          <details class="faq-item group py-9" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5">
+              <span class="text-lg font-semibold text-brandDark sm:text-2xl">Productos diseñados para uso profesional.</span>
+              <span class="faq-icon text-4xl font-light text-brandAqua transition-transform">+</span>
+            </summary>
+            <p class="mt-4 max-w-[1200px] text-sm font-semibold leading-snug text-brandDark/85 sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Massa hac tincidunt orci enim aenean sodales tortor nunc et. Amet a et tortor tincidunt. Blandit id pharetra nunc sed pellentesque mi aliquet sodales orci.
+            </p>
+          </details>
+          <details class="faq-item group py-9">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5">
+              <span class="text-lg font-semibold text-brandDark sm:text-2xl">Productos diseñados para uso profesional.</span>
+              <span class="faq-icon text-4xl font-light text-brandAqua transition-transform">+</span>
+            </summary>
+            <p class="mt-4 max-w-[1200px] text-sm font-semibold leading-snug text-brandDark/85 sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Massa hac tincidunt orci enim aenean sodales tortor nunc et. Amet a et tortor tincidunt. Blandit id pharetra nunc sed pellentesque mi aliquet sodales orci.
+            </p>
+          </details>
+          <details class="faq-item group py-9">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5">
+              <span class="text-lg font-semibold text-brandDark sm:text-2xl">Productos diseñados para uso profesional.</span>
+              <span class="faq-icon text-4xl font-light text-brandAqua transition-transform">+</span>
+            </summary>
+            <p class="mt-4 max-w-[1200px] text-sm font-semibold leading-snug text-brandDark/85 sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Massa hac tincidunt orci enim aenean sodales tortor nunc et. Amet a et tortor tincidunt. Blandit id pharetra nunc sed pellentesque mi aliquet sodales orci.
+            </p>
+          </details>
+          <details class="faq-item group py-9">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5">
+              <span class="text-lg font-semibold text-brandDark sm:text-2xl">Productos diseñados para uso profesional.</span>
+              <span class="faq-icon text-4xl font-light text-brandAqua transition-transform">+</span>
+            </summary>
+            <p class="mt-4 max-w-[1200px] text-sm font-semibold leading-snug text-brandDark/85 sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Massa hac tincidunt orci enim aenean sodales tortor nunc et. Amet a et tortor tincidunt. Blandit id pharetra nunc sed pellentesque mi aliquet sodales orci.
+            </p>
+          </details>
+          <details class="faq-item group py-9">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5">
+              <span class="text-lg font-semibold text-brandDark sm:text-2xl">Productos diseñados para uso profesional.</span>
+              <span class="faq-icon text-4xl font-light text-brandAqua transition-transform">+</span>
+            </summary>
+            <p class="mt-4 max-w-[1200px] text-sm font-semibold leading-snug text-brandDark/85 sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Massa hac tincidunt orci enim aenean sodales tortor nunc et. Amet a et tortor tincidunt. Blandit id pharetra nunc sed pellentesque mi aliquet sodales orci.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-shell-wide bg-brandMintPale py-12 lg:py-16">
+      <div class="section-shell-wide overflow-hidden">
+        <div
+          class="section-shell relative bg-cover bg-center bg-no-repeat px-6 py-10 sm:px-8 lg:px-10 lg:py-14"
+          style="background-image: url('./recursos/fondo-formulario-contacto.png');"
+        >
+          <div class="max-w-[560px] rounded-none bg-brandAqua p-8 shadow-soft sm:p-10">
+            <h2 class="font-display text-[2.2rem] font-medium leading-[0.95] text-brandDark sm:text-[2.125rem]">
+              Quiero más información de la laminadora de masas eléctrica EVOlution
+            </h2>
+            <p class="mt-5 max-w-[440px] text-lg font-semibold leading-snug text-brandDark/90">
+              Déjanos tus datos y te contactaremos en breve para que conozcas más sobre nuestros productos.
+            </p>
+
+            <form class="mt-8 space-y-4">
+              <input name="nombre" type="text" placeholder="Nombre y apellido" class="w-full rounded-md border border-brandDark/25 bg-white px-5 py-4 text-xl font-bold text-brandDark placeholder:text-stone-400 focus:border-brandDark focus:outline-none">
+              <input name="correo" type="email" placeholder="Correo electrónico" class="w-full rounded-md border border-brandDark/25 bg-white px-5 py-4 text-xl font-bold text-brandDark placeholder:text-stone-400 focus:border-brandDark focus:outline-none">
+              <input name="telefono" type="tel" placeholder="Teléfono" class="w-full rounded-md border border-brandDark/25 bg-white px-5 py-4 text-xl font-bold text-brandDark placeholder:text-stone-400 focus:border-brandDark focus:outline-none">
+              <input name="negocio" type="text" placeholder="Tipo de negocio" class="w-full rounded-md border border-brandDark/25 bg-white px-5 py-4 text-xl font-bold text-brandDark placeholder:text-stone-400 focus:border-brandDark focus:outline-none">
+              <input name="maquina" type="text" placeholder="Máquina de interés" class="w-full rounded-md border border-brandDark/25 bg-white px-5 py-4 text-xl font-bold text-brandDark placeholder:text-stone-400 focus:border-brandDark focus:outline-none">
+
+              <label class="flex items-start gap-3 text-sm font-bold leading-snug text-brandDark/90">
+                <input name="acepta_politica" type="checkbox" class="mt-1 h-5 w-5 rounded border-brandDark/40 text-brandDark focus:ring-brandDark">
+                <span>Al suscribirte aceptas nuestra política de privacidad y tratamiento de datos personales.</span>
+              </label>
+
+              <button
+                type="submit"
+                class="mt-3 inline-flex w-full items-center justify-center rounded-full bg-brandDark px-8 py-5 text-xl font-semibold text-white transition hover:-translate-y-0.5"
+              >
+                Enviar
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell-wide bg-brandMintPale py-20 lg:py-24">
+      <div class="section-shell">
+        <div class="mx-auto max-w-[1120px] text-center">
+          <h2 class="font-display text-[2.35rem] font-medium text-brandDark sm:text-5xl lg:text-[3.125rem]">Nuestras ubicaciones</h2>
+          <p class="mt-4 text-base font-bold leading-snug text-brandDark/70 sm:text-lg">
+            Lorem ipsum dolor sit amet consectetur. Lacus tortor felis sed tempus aliquet at in rutrum sagittis. Ut a facilisis lectus non enim tortor.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <article class="rounded-[1.9rem] bg-brandLemon p-10">
+            <h3 class="text-2xl font-semibold text-brandDark">México</h3>
+            <p class="mt-5 text-lg font-semibold leading-snug text-brandDark/90">
+              Lorem ipsum dolor sit amet consectetur. Enim quam commodo eu blandit. Euismod ultrices faucibus tortor viverra
+              morbi orci consequat congue aliquet. Lectus elit semper ac tortor tellus sapien tortor congue.
+            </p>
+          </article>
+          <article class="rounded-[1.9rem] bg-[#efa3b0] p-10">
+            <h3 class="text-2xl font-semibold text-brandDark">Colombia</h3>
+            <p class="mt-5 text-lg font-semibold leading-snug text-brandDark/90">
+              Lorem ipsum dolor sit amet consectetur. Venenatis egestas commodo euismod sed vel pellentesque at. Eget
+              venenatis iaculis ut diam pellentesque. Pellentesque fermentum ac ultrices donec tempus.
+            </p>
+          </article>
+          <article class="rounded-[1.9rem] bg-brandLime p-10">
+            <h3 class="text-2xl font-semibold text-brandDark">USA</h3>
+            <p class="mt-5 text-lg font-semibold leading-snug text-brandDark/90">
+              Lorem ipsum dolor sit amet consectetur. Mauris sem lacinia varius lorem sit id. Pharetra suscipit leo
+              sollicitudin vestibulum. Id euismod augue cras arcu et aenean faucibus massa senectus.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section-shell-wide bg-brandMint py-14 text-white lg:py-20">
+    <div class="section-shell grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+      <div>
+        <img src="./recursos/logo-footer.svg" alt="Crea & Cocina" class="h-9 w-auto sm:h-14">
+        <h2 class="mt-8 max-w-[560px] font-display text-[2.7rem] font-medium leading-[0.92] sm:mt-10 sm:text-[3.125rem]">
+          Suscríbete a nuestro newsletter
+        </h2>
+
+        <form class="mt-12 max-w-[720px]">
+          <label class="newsletter-signup group flex items-center gap-4 rounded-2xl border border-white px-6 py-5 transition hover:bg-white/5">
+            <input
+              name="newsletter"
+              type="email"
+              placeholder="Correo electrónico"
+              class="w-full bg-transparent text-base font-semibold text-white placeholder:text-white/85 focus:outline-none sm:text-lg"
+            >
+            <span class="text-3xl">→</span>
+          </label>
+        </form>
+      </div>
+
+      <div class="grid gap-10 text-base font-semibold sm:grid-cols-2 sm:text-lg">
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold">Crea y Cocina</h3>
+          <a href="#producto" class="block transition hover:text-brandMintSoft">Maquinaria eléctrica</a>
+          <a href="#comparativa" class="block transition hover:text-brandMintSoft">Sobre nosotros</a>
+          <a href="#contacto" class="block transition hover:text-brandMintSoft">Contacto</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Garantía y soporte</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Blog</a>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold">Productos</h3>
+          <a href="#" class="block transition hover:text-brandMintSoft">Empaques y recipientes</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Sprinkles decorativos</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Polvos para repostería</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Accesorios</a>
+          <a href="#" class="block transition hover:text-brandMintSoft">Glitters comestibles</a>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold">Contáctanos</h3>
+          <p>+1 (001) 981-76-17</p>
+          <p>info@logoipsum.com</p>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-xl font-semibold">Redes sociales</h3>
+          <div class="flex items-center gap-5">
+            <a href="#" aria-label="Instagram" class="transition hover:scale-110">
+              <img src="./recursos/icono-footer-social-1.svg" alt="" class="h-8 w-8" aria-hidden="true">
+            </a>
+            <a href="#" aria-label="YouTube" class="transition hover:scale-110">
+              <img src="./recursos/icono-footer-youtube.svg" alt="" class="h-6 w-auto" aria-hidden="true">
+            </a>
+            <a href="#" aria-label="WhatsApp" class="transition hover:scale-110">
+              <img src="./recursos/icono-footer-whatsapp.svg" alt="" class="h-8 w-8" aria-hidden="true">
+            </a>
+            <a href="#" aria-label="Instagram" class="transition hover:scale-110">
+              <img src="./recursos/icono-footer-instagram.svg" alt="" class="h-8 w-8" aria-hidden="true">
+            </a>
+            <a href="#" aria-label="Facebook" class="transition hover:scale-110">
+              <img src="./recursos/icono-footer-facebook.svg" alt="" class="h-8 w-8" aria-hidden="true">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    toggle?.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        document.querySelectorAll(".faq-item").forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
