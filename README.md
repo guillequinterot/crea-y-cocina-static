@@ -5,6 +5,9 @@ Implementación estática en HTML, CSS y JavaScript de la landing de Crea y Coci
 Sitio real del proyecto:
 - https://creaycocina.com/
 
+Repositorio sugerido:
+- `crea-y-cocina-static`
+
 Contenido del proyecto:
 - `index.html`: landing principal
 - `styles.css`: estilos compilados
